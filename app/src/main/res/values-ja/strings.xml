@@ -1,0 +1,153 @@
+<resources>
+    <string name="app_name">運動メイト</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_records">記録</string>
+    <string name="nav_analysis">分析</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="today_greeting">今日も一歩、着実に成長しましょう</string>
+    <string name="today_jump">今日</string>
+    <string name="summary_title">今日のサマリー</string>
+    <string name="summary_empty">まだ登録された運動がありません。</string>
+    <string name="unit_exercises">種目</string>
+    <string name="unit_sets">セット</string>
+    <string name="unit_reps">回</string>
+    <string name="unit_min">分</string>
+    <string name="unit_days">日</string>
+    <string name="total_volume">総ボリューム</string>
+    <string name="weekly_goal_label">週間目標</string>
+    <string name="weekly_goal_progress">%1$d / %2$d日</string>
+    <string name="streak_days">%d日連続</string>
+    <string name="streak_start">今日から開始</string>
+
+    <string name="weight_inbody_title">体重・インボディ</string>
+    <string name="weight_title">今日の体重</string>
+    <string name="weight_diff_prev">前回より %skg</string>
+    <string name="weight_no_record">未記録</string>
+    <string name="target_weight_remaining">目標まで %skg</string>
+    <string name="target_weight_reached">目標体重を達成！</string>
+    <string name="edit_body_log">入力 / 編集</string>
+
+    <string name="inbody_title">インボディ記録</string>
+    <string name="inbody_score">点数</string>
+    <string name="inbody_muscle">筋肉量(kg)</string>
+    <string name="inbody_fat">体脂肪(kg)</string>
+
+    <string name="rest_timer_title">休憩タイマー</string>
+    <string name="rest_timer_ready">セット間の休憩を開始</string>
+    <string name="rest_timer_running">休憩中</string>
+    <string name="rest_timer_done">休憩終了！次のセットへ</string>
+    <string name="timer_start">開始</string>
+    <string name="timer_pause">一時停止</string>
+    <string name="timer_reset">リセット</string>
+
+    <string name="workout_record_title">今日の運動記録</string>
+    <string name="load_last_routine">前回のルーティン</string>
+    <string name="msg_routine_loaded">前回の運動 %d種目を読み込みました。</string>
+    <string name="msg_no_last_routine">読み込む前回の記録がありません。</string>
+    <string name="select_body_part">部位選択</string>
+    <string name="recommended_workout">おすすめ</string>
+    <string name="add_custom_workout">+ 直接入力</string>
+    <string name="add_set">+ セット追加</string>
+    <string name="add_to_list">+ 運動を保存</string>
+    <string name="label_weight_kg">重量(kg)</string>
+    <string name="label_reps">回数</string>
+    <string name="label_sets">セット</string>
+    <string name="label_cardio_min">時間(分)</string>
+    <string name="label_cardio_km">距離(km)</string>
+    <string name="set_number">セット %d</string>
+    <string name="new_pr_badge">NEW PR</string>
+
+    <string name="added_workouts">今日の運動リスト</string>
+    <string name="memo_title">今日のメモ</string>
+    <string name="memo_hint">今日の運動の感想を残してください。</string>
+    <string name="save_button">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="add">追加</string>
+    <string name="delete">削除</string>
+    <string name="edit">編集</string>
+    <string name="custom_exercise_hint">種目名を入力</string>
+
+    <string name="analysis_title">成長分析</string>
+    <string name="period_1w">1週</string>
+    <string name="period_1m">1ヶ月</string>
+    <string name="period_3m">3ヶ月</string>
+    <string name="period_all">全体</string>
+    <string name="kpi_workouts_month">運動日数</string>
+    <string name="kpi_sets">総セット</string>
+    <string name="kpi_weight_recent">最近の体重</string>
+    <string name="weight_chart_title">体重・インボディ推移</string>
+    <string name="chart_mode_weight">体重</string>
+    <string name="chart_mode_muscle">筋肉量</string>
+    <string name="chart_mode_fat">体脂肪</string>
+    <string name="chart_mode_dual">体重+筋肉</string>
+    <string name="chart_start">開始</string>
+    <string name="chart_current">現在</string>
+    <string name="chart_change">変化</string>
+    <string name="balance_title">部位バランス</string>
+    <string name="balance_empty">記録が溜まると部位バランスが表示されます。</string>
+    <string name="pr_title">自己ベスト (PR・推定1RM)</string>
+    <string name="pr_empty">筋トレ記録を追加すると自己ベストが表示されます。</string>
+    <string name="pr_format">最高 %1$.1fkg · 推定1RM %2$.1fkg</string>
+
+    <string name="ai_report_title">スマートコーチレポート</string>
+    <string name="ai_report_desc">体重・インボディと部位バランスを総合分析します。</string>
+    <string name="ai_start_button">レポート更新</string>
+    <string name="ai_insufficient_data">分析に必要なデータが不足しています。</string>
+    <string name="ai_result_stable">体重が安定しています。現在のペースを維持しましょう。</string>
+    <string name="ai_result_down">体重が %.1fkg 減少傾向です。筋肉量維持を意識しましょう。</string>
+    <string name="ai_result_up">体重が +%.1fkg 増加しました。筋肉量の推移も確認してみましょう。</string>
+    <string name="ai_muscle_up">骨格筋量が +%.1fkg 増加しました！順調な成長です。</string>
+    <string name="ai_fat_down">体脂肪量が %.1fkg 減少し、体組成が改善しています。</string>
+    <string name="ai_pattern_high">最近 [%1$s] の比率が %2$d%% と高めです。次は [%3$s] がおすすめです。</string>
+    <string name="ai_volume_summary">期間内 %1$d日運動 · 総ボリューム %2$,.0fkg を達成。</string>
+
+    <string name="records_desc">日付別に運動・体重記録を確認できます。</string>
+    <string name="records_month_summary">今月 %1$d日運動 · %2$dセット</string>
+    <string name="no_records_day">この日の記録はありません。</string>
+    <string name="go_to_workout">この日付で記録する</string>
+    <string name="weekday_sun">日</string>
+    <string name="weekday_mon">月</string>
+    <string name="weekday_tue">火</string>
+    <string name="weekday_wed">水</string>
+    <string name="weekday_thu">木</string>
+    <string name="weekday_fri">金</string>
+    <string name="weekday_sat">土</string>
+
+    <string name="theme_setting">ブルーテーマ</string>
+    <string name="theme_light">Frost Blue\n(ライト)</string>
+    <string name="theme_dark">Midnight\n(ダーク)</string>
+    <string name="theme_system">システム\n設定</string>
+    <string name="goals_setting">フィットネス目標</string>
+    <string name="goal_target_weight">目標体重 (kg)</string>
+    <string name="goal_weekly_days">週間運動目標 (日)</string>
+    <string name="goal_rest_sec">基本休憩タイマー (秒)</string>
+    <string name="msg_goals_saved">目標を保存しました。</string>
+
+    <string name="language_setting">言語設定 (Language)</string>
+    <string name="backup_section_title">バックアップ・復元</string>
+    <string name="export_data">JSONファイルに書き出す</string>
+    <string name="import_data">JSONファイルから復元</string>
+    <string name="copy_backup_clipboard">クリップボードにコピー</string>
+    <string name="paste_backup_clipboard">クリップボードから復元</string>
+    <string name="msg_export_success">バックアップを保存しました。</string>
+    <string name="msg_import_success">運動 %1$d件・体組成 %2$d件を復元しました。</string>
+    <string name="msg_import_failed">無効なバックアップ形式です。</string>
+    <string name="msg_copied_clipboard">バックアップをコピーしました。</string>
+    <string name="app_description">毎日の運動と身体の変化を記録し、着実に成長する運動メイト。</string>
+
+    <string name="msg_no_content">保存する内容がありません。</string>
+    <string name="msg_save_success">記録を保存しました。</string>
+    <string name="msg_deleted">記録を削除しました。</string>
+    <string name="msg_input_reps_sets">1セット以上の回数を入力してください。</string>
+    <string name="msg_input_time">運動時間を入力してください。</string>
+
+    <string name="part_chest">胸</string>
+    <string name="part_back">背中</string>
+    <string name="part_legs">脚</string>
+    <string name="part_shoulders">肩</string>
+    <string name="part_arms">腕</string>
+    <string name="part_abs">腹筋</string>
+    <string name="part_cardio">有酸素</string>
+    <string name="part_etc">その他</string>
+</resources>

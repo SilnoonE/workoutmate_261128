@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WorkoutMate v2.0 — Midnight Ocean Palette (Dark Blue Mode) -->
+    <color name="app_bg">#081226</color>
+    <color name="card_bg">#10203E</color>
+    <color name="surface">#10203E</color>
+    <color name="surface_elevated">#162B52</color>
+    <color name="surface_tint">#17305C</color>
+    <color name="surface_input">#0C1933</color>
+
+    <!-- Hero & Deep Ocean Gradients -->
+    <color name="hero_start">#0A1A3D</color>
+    <color name="hero_mid">#133378</color>
+    <color name="hero_end">#1D4ED8</color>
+    <color name="coach_start">#0E2454</color>
+    <color name="coach_end">#1B449E</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F0F6FF</color>
+    <color name="text_secondary">#9DB4D4</color>
+    <color name="text_tertiary">#6882A8</color>
+    <color name="text_on_hero">#FFFFFF</color>
+    <color name="text_on_hero_secondary">#B8D4FF</color>
+
+    <!-- Brand Cobalt & Electric Cyan -->
+    <color name="primary_blue">#3B82F6</color>
+    <color name="primary_bright">#60A5FA</color>
+    <color name="primary_light">#1B3668</color>
+    <color name="primary_variant">#2563EB</color>
+    <color name="accent_indigo">#60A5FA</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_cyan_glow">#7DD3FC</color>
+    <color name="accent_cyan_soft">#103354</color>
+
+    <!-- Navigation -->
+    <color name="nav_bg">#0C1A35</color>
+    <color name="nav_active">#38BDF8</color>
+    <color name="nav_inactive">#6882A8</color>
+    <color name="nav_indicator">#17305C</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_light">#1E3866</color>
+    <color name="divider">#182F57</color>
+
+    <!-- Chips -->
+    <color name="chip_bg_unselected">#13264A</color>
+    <color name="chip_text_unselected">#9DB4D4</color>
+
+    <!-- Semantic -->
+    <color name="success_green">#38BDF8</color>
+    <color name="positive_mint">#34D399</color>
+    <color name="error_red">#F87171</color>
+    <color name="warning_amber">#FBBF24</color>
+    <color name="saturday_blue">#60A5FA</color>
+    <color name="sunday_red">#F87171</color>
+</resources>

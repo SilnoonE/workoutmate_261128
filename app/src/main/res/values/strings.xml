@@ -1,0 +1,153 @@
+<resources>
+    <string name="app_name">운동메이트</string>
+    <string name="nav_home">홈</string>
+    <string name="nav_records">기록</string>
+    <string name="nav_analysis">분석</string>
+    <string name="nav_settings">설정</string>
+
+    <string name="today_greeting">오늘도 차분하게, 단단하게 성장해요</string>
+    <string name="today_jump">오늘</string>
+    <string name="summary_title">오늘의 요약</string>
+    <string name="summary_empty">아직 등록된 운동이 없어요.</string>
+    <string name="unit_exercises">종목</string>
+    <string name="unit_sets">세트</string>
+    <string name="unit_reps">회</string>
+    <string name="unit_min">분</string>
+    <string name="unit_days">일</string>
+    <string name="total_volume">총 볼륨</string>
+    <string name="weekly_goal_label">주간 목표</string>
+    <string name="weekly_goal_progress">%1$d / %2$d일</string>
+    <string name="streak_days">%d일 연속</string>
+    <string name="streak_start">오늘 시작</string>
+
+    <string name="weight_inbody_title">체중 · 인바디</string>
+    <string name="weight_title">오늘의 체중</string>
+    <string name="weight_diff_prev">지난 기록보다 %skg</string>
+    <string name="weight_no_record">체중 미기록</string>
+    <string name="target_weight_remaining">목표까지 %skg</string>
+    <string name="target_weight_reached">목표 체중 달성!</string>
+    <string name="edit_body_log">입력 / 수정</string>
+
+    <string name="inbody_title">인바디 기록 (InBody)</string>
+    <string name="inbody_score">점수</string>
+    <string name="inbody_muscle">근육량(kg)</string>
+    <string name="inbody_fat">체지방(kg)</string>
+
+    <string name="rest_timer_title">휴식 타이머</string>
+    <string name="rest_timer_ready">세트 사이 휴식을 시작하세요</string>
+    <string name="rest_timer_running">휴식 중</string>
+    <string name="rest_timer_done">휴식 완료! 다음 세트를 시작해요</string>
+    <string name="timer_start">시작</string>
+    <string name="timer_pause">일시정지</string>
+    <string name="timer_reset">초기화</string>
+
+    <string name="workout_record_title">오늘의 운동 기록</string>
+    <string name="load_last_routine">최근 루틴 불러오기</string>
+    <string name="msg_routine_loaded">최근 운동 루틴 %d종목을 불러왔어요.</string>
+    <string name="msg_no_last_routine">불러올 이전 운동 기록이 없어요.</string>
+    <string name="select_body_part">운동 부위 선택</string>
+    <string name="recommended_workout">추천 운동</string>
+    <string name="add_custom_workout">+ 직접 운동 추가</string>
+    <string name="add_set">+ 세트 추가</string>
+    <string name="add_to_list">+ 오늘 운동에 저장</string>
+    <string name="label_weight_kg">중량(kg)</string>
+    <string name="label_reps">횟수</string>
+    <string name="label_sets">세트</string>
+    <string name="label_cardio_min">시간(분)</string>
+    <string name="label_cardio_km">거리(km)</string>
+    <string name="set_number">%d세트</string>
+    <string name="new_pr_badge">NEW PR</string>
+
+    <string name="added_workouts">오늘 완료한 운동</string>
+    <string name="memo_title">오늘의 메모</string>
+    <string name="memo_hint">오늘 운동에서 느낀 점을 남겨보세요.\n예) 스쿼트 자세가 안정적이었음</string>
+    <string name="save_button">저장하기</string>
+    <string name="cancel">취소</string>
+    <string name="add">추가</string>
+    <string name="delete">삭제</string>
+    <string name="edit">수정</string>
+    <string name="custom_exercise_hint">운동 이름을 입력하세요 (예: 불가리안 스플릿 스쿼트)</string>
+
+    <string name="analysis_title">나의 성장 분석</string>
+    <string name="period_1w">1주</string>
+    <string name="period_1m">1개월</string>
+    <string name="period_3m">3개월</string>
+    <string name="period_all">전체</string>
+    <string name="kpi_workouts_month">운동 일수</string>
+    <string name="kpi_sets">총 세트</string>
+    <string name="kpi_weight_recent">최근 체중</string>
+    <string name="weight_chart_title">체중 · 인바디 변화</string>
+    <string name="chart_mode_weight">체중</string>
+    <string name="chart_mode_muscle">근육량</string>
+    <string name="chart_mode_fat">체지방</string>
+    <string name="chart_mode_dual">체중+근육</string>
+    <string name="chart_start">시작</string>
+    <string name="chart_current">현재</string>
+    <string name="chart_change">변화</string>
+    <string name="balance_title">부위별 운동 밸런스</string>
+    <string name="balance_empty">운동 기록이 쌓이면 부위 밸런스를 분석해 드려요.</string>
+    <string name="pr_title">주요 종목 최고 기록 (PR · 추정 1RM)</string>
+    <string name="pr_empty">중량 운동 기록을 추가하면 최고 기록이 표시됩니다.</string>
+    <string name="pr_format">최고 %1$.1fkg · 추정 1RM %2$.1fkg</string>
+
+    <string name="ai_report_title">스마트 블루 코치 리포트</string>
+    <string name="ai_report_desc">체중·인바디 변화와 부위별 운동 패턴을 종합 분석합니다.</string>
+    <string name="ai_start_button">리포트 새로고침</string>
+    <string name="ai_insufficient_data">분석할 기록이 아직 부족합니다. (최소 1일 이상 기록)</string>
+    <string name="ai_result_stable">체중이 안정적으로 유지되고 있어요. 현재의 루틴과 식단을 꾸준히 이어가세요.</string>
+    <string name="ai_result_down">체중이 %.1fkg 감량 추세예요! 근손실 방지를 위해 단백질과 근력 볼륨을 유지해보세요.</string>
+    <string name="ai_result_up">체중이 +%.1fkg 증가했어요. 린매스업 중이라면 근육량 추이를 함께 확인해보세요.</string>
+    <string name="ai_muscle_up">골격근량이 +%.1fkg 상승했어요! 훌륭한 성장 곡선입니다.</string>
+    <string name="ai_fat_down">체지방량이 %.1fkg 감소해 체성분이 깔끔하게 개선 중이에요.</string>
+    <string name="ai_pattern_high">최근 [%1$s] 비중이 %2$d%%로 높아요. 다음 운동은 [%3$s] 부위로 밸런스를 맞춰보세요.</string>
+    <string name="ai_volume_summary">선택 기간 총 %1$d일 운동 · 누적 볼륨 %2$,.0fkg을 달성했어요.</string>
+
+    <string name="records_desc">날짜별 운동·체중·인바디 기록을 한눈에 확인하세요.</string>
+    <string name="records_month_summary">이번 달 %1$d일 운동 · %2$d세트</string>
+    <string name="no_records_day">이 날은 아직 기록이 없어요.</string>
+    <string name="go_to_workout">이 날짜로 기록하러 가기</string>
+    <string name="weekday_sun">일</string>
+    <string name="weekday_mon">월</string>
+    <string name="weekday_tue">화</string>
+    <string name="weekday_wed">수</string>
+    <string name="weekday_thu">목</string>
+    <string name="weekday_fri">금</string>
+    <string name="weekday_sat">토</string>
+
+    <string name="theme_setting">블루 테마 무드</string>
+    <string name="theme_light">Frost Blue\n(라이트)</string>
+    <string name="theme_dark">Midnight\n(다크)</string>
+    <string name="theme_system">시스템\n따르기</string>
+    <string name="goals_setting">나의 운동 목표</string>
+    <string name="goal_target_weight">목표 체중 (kg)</string>
+    <string name="goal_weekly_days">주간 운동 목표 (일)</string>
+    <string name="goal_rest_sec">기본 휴식 타이머 (초)</string>
+    <string name="msg_goals_saved">운동 목표를 저장했어요.</string>
+
+    <string name="language_setting">언어 설정 (Language)</string>
+    <string name="backup_section_title">데이터 백업 및 복원</string>
+    <string name="export_data">JSON 파일로 내보내기</string>
+    <string name="import_data">JSON 파일에서 복원하기</string>
+    <string name="copy_backup_clipboard">백업 데이터 클립보드 복사</string>
+    <string name="paste_backup_clipboard">클립보드에서 복원하기</string>
+    <string name="msg_export_success">백업 파일을 저장했어요.</string>
+    <string name="msg_import_success">운동 %1$d건, 체중/인바디 %2$d건을 복원했어요.</string>
+    <string name="msg_import_failed">유효하지 않은 백업 데이터입니다.</string>
+    <string name="msg_copied_clipboard">백업 JSON을 클립보드에 복사했어요.</string>
+    <string name="app_description">운동메이트와 함께 매일의 땀을 기록하고 파랗게 성장하세요.</string>
+
+    <string name="msg_no_content">저장할 내용이 없습니다.</string>
+    <string name="msg_save_success">기록을 저장했어요.</string>
+    <string name="msg_deleted">기록을 삭제했어요.</string>
+    <string name="msg_input_reps_sets">중량/횟수를 입력한 세트를 1개 이상 추가해주세요.</string>
+    <string name="msg_input_time">운동 시간(분)을 입력해주세요.</string>
+
+    <string name="part_chest">가슴</string>
+    <string name="part_back">등</string>
+    <string name="part_legs">하체</string>
+    <string name="part_shoulders">어깨</string>
+    <string name="part_arms">팔</string>
+    <string name="part_abs">복근</string>
+    <string name="part_cardio">유산소</string>
+    <string name="part_etc">기타</string>
+</resources>

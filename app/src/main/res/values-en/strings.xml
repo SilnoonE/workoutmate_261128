@@ -1,0 +1,153 @@
+<resources>
+    <string name="app_name">WorkoutMate</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_records">Records</string>
+    <string name="nav_analysis">Analysis</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="today_greeting">Stay calm, stay focused, grow stronger</string>
+    <string name="today_jump">Today</string>
+    <string name="summary_title">Today\'s Summary</string>
+    <string name="summary_empty">No workouts logged yet.</string>
+    <string name="unit_exercises">Exercises</string>
+    <string name="unit_sets">Sets</string>
+    <string name="unit_reps">reps</string>
+    <string name="unit_min">min</string>
+    <string name="unit_days">days</string>
+    <string name="total_volume">Volume</string>
+    <string name="weekly_goal_label">Weekly Goal</string>
+    <string name="weekly_goal_progress">%1$d / %2$d days</string>
+    <string name="streak_days">%d-day streak</string>
+    <string name="streak_start">Start today</string>
+
+    <string name="weight_inbody_title">Weight &amp; InBody</string>
+    <string name="weight_title">Body Weight</string>
+    <string name="weight_diff_prev">%skg vs previous</string>
+    <string name="weight_no_record">Not logged</string>
+    <string name="target_weight_remaining">%skg to goal</string>
+    <string name="target_weight_reached">Target weight reached!</string>
+    <string name="edit_body_log">Log / Edit</string>
+
+    <string name="inbody_title">InBody</string>
+    <string name="inbody_score">Score</string>
+    <string name="inbody_muscle">Muscle(kg)</string>
+    <string name="inbody_fat">Fat(kg)</string>
+
+    <string name="rest_timer_title">Rest Timer</string>
+    <string name="rest_timer_ready">Start rest between sets</string>
+    <string name="rest_timer_running">Resting</string>
+    <string name="rest_timer_done">Rest finished! Time for the next set</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_reset">Reset</string>
+
+    <string name="workout_record_title">Today\'s Workouts</string>
+    <string name="load_last_routine">Load Last Routine</string>
+    <string name="msg_routine_loaded">Loaded %d exercises from your last session.</string>
+    <string name="msg_no_last_routine">No previous workout found to load.</string>
+    <string name="select_body_part">Body Part</string>
+    <string name="recommended_workout">Recommended</string>
+    <string name="add_custom_workout">+ Custom Exercise</string>
+    <string name="add_set">+ Add Set</string>
+    <string name="add_to_list">+ Save Workout</string>
+    <string name="label_weight_kg">Weight(kg)</string>
+    <string name="label_reps">Reps</string>
+    <string name="label_sets">Sets</string>
+    <string name="label_cardio_min">Time(min)</string>
+    <string name="label_cardio_km">Distance(km)</string>
+    <string name="set_number">Set %d</string>
+    <string name="new_pr_badge">NEW PR</string>
+
+    <string name="added_workouts">Logged Today</string>
+    <string name="memo_title">Daily Memo</string>
+    <string name="memo_hint">Write notes about today\'s session.</string>
+    <string name="save_button">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="custom_exercise_hint">Enter exercise name</string>
+
+    <string name="analysis_title">Growth Analysis</string>
+    <string name="period_1w">1W</string>
+    <string name="period_1m">1M</string>
+    <string name="period_3m">3M</string>
+    <string name="period_all">All</string>
+    <string name="kpi_workouts_month">Workout Days</string>
+    <string name="kpi_sets">Total Sets</string>
+    <string name="kpi_weight_recent">Latest Weight</string>
+    <string name="weight_chart_title">Body Trend</string>
+    <string name="chart_mode_weight">Weight</string>
+    <string name="chart_mode_muscle">Muscle</string>
+    <string name="chart_mode_fat">Fat</string>
+    <string name="chart_mode_dual">Weight+Muscle</string>
+    <string name="chart_start">Start</string>
+    <string name="chart_current">Current</string>
+    <string name="chart_change">Change</string>
+    <string name="balance_title">Body Part Balance</string>
+    <string name="balance_empty">Log workouts to see your muscle group balance.</string>
+    <string name="pr_title">Personal Records (PR &amp; Est. 1RM)</string>
+    <string name="pr_empty">Log strength workouts to track your personal records.</string>
+    <string name="pr_format">Best %1$.1fkg · Est. 1RM %2$.1fkg</string>
+
+    <string name="ai_report_title">Smart Blue Coach</string>
+    <string name="ai_report_desc">Insights from your weight, InBody, and training balance.</string>
+    <string name="ai_start_button">Refresh Insights</string>
+    <string name="ai_insufficient_data">Log at least 1 day of data to generate insights.</string>
+    <string name="ai_result_stable">Your weight is steady. Keep up your current training and nutrition.</string>
+    <string name="ai_result_down">Weight decreased by %.1fkg. Keep protein and strength volume steady to preserve muscle.</string>
+    <string name="ai_result_up">Weight increased by +%.1fkg. Check skeletal muscle trends if you are lean-bulking.</string>
+    <string name="ai_muscle_up">Skeletal muscle increased by +%.1fkg! Great progress.</string>
+    <string name="ai_fat_down">Body fat decreased by %.1fkg. Body composition is improving nicely.</string>
+    <string name="ai_pattern_high">[%1$s] accounts for %2$d%% of recent workouts. Try focusing on [%3$s] next for balance.</string>
+    <string name="ai_volume_summary">%1$d active days · %2$,.0fkg total volume in this period.</string>
+
+    <string name="records_desc">Review your workouts, weight, and InBody by date.</string>
+    <string name="records_month_summary">%1$d workout days · %2$d sets this month</string>
+    <string name="no_records_day">No records for this day.</string>
+    <string name="go_to_workout">Log for this date</string>
+    <string name="weekday_sun">S</string>
+    <string name="weekday_mon">M</string>
+    <string name="weekday_tue">T</string>
+    <string name="weekday_wed">W</string>
+    <string name="weekday_thu">T</string>
+    <string name="weekday_fri">F</string>
+    <string name="weekday_sat">S</string>
+
+    <string name="theme_setting">Blue Theme Mood</string>
+    <string name="theme_light">Frost Blue\n(Light)</string>
+    <string name="theme_dark">Midnight\n(Dark)</string>
+    <string name="theme_system">System\nDefault</string>
+    <string name="goals_setting">My Fitness Goals</string>
+    <string name="goal_target_weight">Target Weight (kg)</string>
+    <string name="goal_weekly_days">Weekly Workout Goal (days)</string>
+    <string name="goal_rest_sec">Default Rest Timer (sec)</string>
+    <string name="msg_goals_saved">Goals saved.</string>
+
+    <string name="language_setting">Language</string>
+    <string name="backup_section_title">Backup &amp; Restore</string>
+    <string name="export_data">Export to JSON File</string>
+    <string name="import_data">Restore from JSON File</string>
+    <string name="copy_backup_clipboard">Copy Backup JSON</string>
+    <string name="paste_backup_clipboard">Restore from Clipboard</string>
+    <string name="msg_export_success">Backup file saved.</string>
+    <string name="msg_import_success">Restored %1$d workouts and %2$d body logs.</string>
+    <string name="msg_import_failed">Invalid backup JSON format.</string>
+    <string name="msg_copied_clipboard">Backup JSON copied to clipboard.</string>
+    <string name="app_description">Track every drop of sweat and grow stronger every day with WorkoutMate.</string>
+
+    <string name="msg_no_content">Nothing to save.</string>
+    <string name="msg_save_success">Saved successfully.</string>
+    <string name="msg_deleted">Record deleted.</string>
+    <string name="msg_input_reps_sets">Please enter at least 1 valid set with reps.</string>
+    <string name="msg_input_time">Please enter duration in minutes.</string>
+
+    <string name="part_chest">Chest</string>
+    <string name="part_back">Back</string>
+    <string name="part_legs">Legs</string>
+    <string name="part_shoulders">Shoulders</string>
+    <string name="part_arms">Arms</string>
+    <string name="part_abs">Abs</string>
+    <string name="part_cardio">Cardio</string>
+    <string name="part_etc">Etc</string>
+</resources>
