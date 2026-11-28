@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -29,13 +30,20 @@ android {
         applicationId = "com.dietapp_1.dietapp2"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "2.0.0"
+        versionCode = 10
+        versionName = "2.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         manifestPlaceholders["admobAppId"] = admobAppId
         resValue("string", "admob_banner_unit_id", admobBannerUnitId)
+    }
+
+    // Keep all 5 languages bundled in Play Store AAB so in-app language switching works immediately
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     buildTypes {
@@ -51,12 +59,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 

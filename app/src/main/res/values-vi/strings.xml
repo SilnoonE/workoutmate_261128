@@ -60,6 +60,8 @@
     <string name="add">Thêm</string>
     <string name="delete">Xóa</string>
     <string name="edit">Sửa</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="label_max">Cao nhất</string>
     <string name="custom_exercise_hint">Nhập tên bài tập</string>
     <string name="analysis_title">Phân tích tiến độ</string>
     <string name="period_1w">1T</string>

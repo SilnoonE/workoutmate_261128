@@ -79,18 +79,20 @@ class DailyWorkoutDetailAdapter(
                         String.format(Locale.getDefault(), "%d%s", item.cardioMinutes, minUnit)
                     }
                 } else {
+                    val locale = LanguageManager.getActiveLocale(context)
                     val setUnit = context.getString(R.string.unit_sets)
                     val repUnit = context.getString(R.string.unit_reps)
+                    val maxLabel = context.getString(R.string.label_max)
                     val breakdown = item.sets.joinToString(" / ") {
-                        String.format(Locale.getDefault(), "%.0fkg×%d", it.weightKg, it.reps)
+                        String.format(locale, "%.0fkg×%d", it.weightKg, it.reps)
                     }
                     holder.binding.tvContent.text = if (item.sets.size <= 3) {
                         breakdown
                     } else {
                         String.format(
-                            Locale.getDefault(),
-                            "%d%s · Max %.1fkg · %,.0fkg (%d%s)",
-                            item.totalSets, setUnit, item.maxWeightKg, item.totalVolume,
+                            locale,
+                            "%d%s · %s %.1fkg · %,.0fkg (%d%s)",
+                            item.totalSets, setUnit, maxLabel, item.maxWeightKg, item.totalVolume,
                             item.sets.sumOf { it.reps }, repUnit
                         )
                     }

@@ -23,6 +23,7 @@ class AddedWorkoutAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
         val context = holder.itemView.context
+        val locale = LanguageManager.getActiveLocale(context)
         with(holder.binding) {
             tvCategoryBadge.text = ExerciseCatalog.getCategoryDisplayName(context, item.categoryKey)
             tvPrBadge.visibility = if (item.id in prIds) View.VISIBLE else View.GONE
@@ -31,28 +32,29 @@ class AddedWorkoutAdapter(
             if (item.isCardio) {
                 val minUnit = context.getString(R.string.unit_min)
                 tvDetails.text = if (item.cardioDistanceKm > 0.0) {
-                    String.format(Locale.getDefault(), "%d%s · %.1fkm", item.cardioMinutes, minUnit, item.cardioDistanceKm)
+                    String.format(locale, "%d%s · %.1fkm", item.cardioMinutes, minUnit, item.cardioDistanceKm)
                 } else {
-                    String.format(Locale.getDefault(), "%d%s", item.cardioMinutes, minUnit)
+                    String.format(locale, "%d%s", item.cardioMinutes, minUnit)
                 }
             } else {
                 val setUnit = context.getString(R.string.unit_sets)
                 val repUnit = context.getString(R.string.unit_reps)
+                val maxLabel = context.getString(R.string.label_max)
                 val firstSet = item.sets.firstOrNull()
                 val sameSets = item.sets.all {
                     it.weightKg == firstSet?.weightKg && it.reps == firstSet.reps
                 }
                 tvDetails.text = if (sameSets && firstSet != null) {
                     String.format(
-                        Locale.getDefault(),
+                        locale,
                         "%.1fkg × %d%s × %d%s (%,.0fkg)",
                         firstSet.weightKg, firstSet.reps, repUnit, item.totalSets, setUnit, item.totalVolume
                     )
                 } else {
                     String.format(
-                        Locale.getDefault(),
-                        "%d%s · Max %.1fkg · %,.0fkg",
-                        item.totalSets, setUnit, item.maxWeightKg, item.totalVolume
+                        locale,
+                        "%d%s · %s %.1fkg · %,.0fkg",
+                        item.totalSets, setUnit, maxLabel, item.maxWeightKg, item.totalVolume
                     )
                 }
             }

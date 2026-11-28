@@ -66,6 +66,8 @@
     <string name="add">Add</string>
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
+    <string name="undo">Undo</string>
+    <string name="label_max">Max</string>
     <string name="custom_exercise_hint">Enter exercise name</string>
 
     <string name="analysis_title">Growth Analysis</string>

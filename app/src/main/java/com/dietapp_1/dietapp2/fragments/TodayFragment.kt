@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -21,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.dietapp_1.dietapp2.AddedWorkoutAdapter
 import com.dietapp_1.dietapp2.DailyBodyLog
 import com.dietapp_1.dietapp2.ExerciseCatalog
+import com.dietapp_1.dietapp2.LanguageManager
 import com.dietapp_1.dietapp2.R
 import com.dietapp_1.dietapp2.UserGoals
 import com.dietapp_1.dietapp2.WorkoutDataEngine
@@ -84,15 +86,14 @@ class TodayFragment : Fragment() {
         setupObservers()
     }
 
-    private fun currentLangCode(): String {
-        return requireContext().getSharedPreferences("Settings", Context.MODE_PRIVATE)
-            .getString("lang", "ko") ?: "ko"
-    }
+    private fun currentLangCode(): String = LanguageManager.getCurrentLanguageCode(requireContext())
 
     private fun setupRecyclerView() {
         workoutAdapter = AddedWorkoutAdapter(emptyList()) { entry ->
             viewModel.deleteWorkout(entry.id)
-            Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_LONG)
+                .setAction(R.string.undo) { viewModel.addWorkout(entry) }
+                .show()
         }
         binding.rvAddedWorkouts.layoutManager = LinearLayoutManager(requireContext())
         binding.rvAddedWorkouts.adapter = workoutAdapter
@@ -111,9 +112,24 @@ class TodayFragment : Fragment() {
     }
 
     private fun setupRestTimer() {
-        timerTotalSeconds = viewModel.userGoals.value?.defaultRestSeconds ?: 90
-        timerRemainingMillis = timerTotalSeconds * 1000L
-        renderTimerUI()
+        // Restore running or paused timer seamlessly across tab switches
+        timerTotalSeconds = viewModel.timerTotalSeconds
+        if (viewModel.timerRunning) {
+            val remaining = viewModel.timerEndAtElapsedMs - SystemClock.elapsedRealtime()
+            if (remaining > 0L) {
+                timerRemainingMillis = remaining
+                startRestTimer(remaining)
+            } else {
+                viewModel.timerRunning = false
+                viewModel.timerPausedRemainingMs = 0L
+                timerRemainingMillis = 0L
+                binding.tvTimerStatus.text = getString(R.string.rest_timer_done)
+                renderTimerUI()
+            }
+        } else {
+            timerRemainingMillis = viewModel.timerPausedRemainingMs
+            renderTimerUI()
+        }
 
         binding.btnTimer60.setOnClickListener { setTimerSeconds(60, autoStart = true) }
         binding.btnTimer90.setOnClickListener { setTimerSeconds(90, autoStart = true) }
@@ -121,7 +137,9 @@ class TodayFragment : Fragment() {
         binding.btnTimerPlus30.setOnClickListener {
             val nextSec = ((timerRemainingMillis / 1000L).toInt() + 30).coerceAtMost(600)
             timerTotalSeconds = maxOf(timerTotalSeconds, nextSec)
+            viewModel.timerTotalSeconds = timerTotalSeconds
             timerRemainingMillis = nextSec * 1000L
+            viewModel.timerPausedRemainingMs = timerRemainingMillis
             if (isTimerRunning) {
                 startRestTimer(timerRemainingMillis)
             } else {
@@ -137,6 +155,8 @@ class TodayFragment : Fragment() {
             pauseRestTimer()
             timerTotalSeconds = viewModel.userGoals.value?.defaultRestSeconds ?: 90
             timerRemainingMillis = timerTotalSeconds * 1000L
+            viewModel.timerTotalSeconds = timerTotalSeconds
+            viewModel.timerPausedRemainingMs = timerRemainingMillis
             binding.tvTimerStatus.text = getString(R.string.rest_timer_ready)
             renderTimerUI()
         }
@@ -146,6 +166,8 @@ class TodayFragment : Fragment() {
         pauseRestTimer()
         timerTotalSeconds = seconds
         timerRemainingMillis = seconds * 1000L
+        viewModel.timerTotalSeconds = timerTotalSeconds
+        viewModel.timerPausedRemainingMs = timerRemainingMillis
         if (autoStart) {
             startRestTimer(timerRemainingMillis)
         } else {
@@ -156,6 +178,9 @@ class TodayFragment : Fragment() {
     private fun startRestTimer(durationMillis: Long) {
         restTimer?.cancel()
         isTimerRunning = true
+        viewModel.timerRunning = true
+        viewModel.timerTotalSeconds = timerTotalSeconds
+        viewModel.timerEndAtElapsedMs = SystemClock.elapsedRealtime() + durationMillis
         binding.tvTimerStatus.text = getString(R.string.rest_timer_running)
         binding.btnTimerStartPause.text = getString(R.string.timer_pause)
 
@@ -163,13 +188,16 @@ class TodayFragment : Fragment() {
             override fun onTick(millisUntilFinished: Long) {
                 if (_binding == null) return
                 timerRemainingMillis = millisUntilFinished
+                viewModel.timerPausedRemainingMs = millisUntilFinished
                 renderTimerUI()
             }
 
             override fun onFinish() {
                 if (_binding == null) return
                 isTimerRunning = false
+                viewModel.timerRunning = false
                 timerRemainingMillis = 0L
+                viewModel.timerPausedRemainingMs = 0L
                 renderTimerUI()
                 binding.tvTimerStatus.text = getString(R.string.rest_timer_done)
                 binding.btnTimerStartPause.text = getString(R.string.timer_start)
@@ -182,6 +210,8 @@ class TodayFragment : Fragment() {
         restTimer?.cancel()
         restTimer = null
         isTimerRunning = false
+        viewModel.timerRunning = false
+        viewModel.timerPausedRemainingMs = timerRemainingMillis
         if (_binding != null) {
             binding.btnTimerStartPause.text = getString(R.string.timer_start)
         }
@@ -239,7 +269,7 @@ class TodayFragment : Fragment() {
 
     private fun setupObservers() {
         viewModel.selectedDate.observe(viewLifecycleOwner) { date ->
-            val fmt = DateFormat.getDateInstance(DateFormat.FULL, Locale.getDefault())
+            val fmt = DateFormat.getDateInstance(DateFormat.FULL, LanguageManager.getActiveLocale(requireContext()))
             binding.tvTodayDate.text = fmt.format(date.time)
             val isToday = WorkoutDataEngine.toDateKey(date) == WorkoutDataEngine.toDateKey(Calendar.getInstance())
             binding.btnJumpToday.visibility = if (isToday) View.GONE else View.VISIBLE
@@ -248,9 +278,11 @@ class TodayFragment : Fragment() {
         viewModel.workouts.observe(viewLifecycleOwner) { refreshAllUI() }
         viewModel.bodyLogs.observe(viewLifecycleOwner) { refreshAllUI() }
         viewModel.userGoals.observe(viewLifecycleOwner) { goals ->
-            if (!isTimerRunning) {
+            if (!viewModel.timerRunning && viewModel.timerTotalSeconds != goals.defaultRestSeconds) {
                 timerTotalSeconds = goals.defaultRestSeconds
                 timerRemainingMillis = timerTotalSeconds * 1000L
+                viewModel.timerTotalSeconds = timerTotalSeconds
+                viewModel.timerPausedRemainingMs = timerRemainingMillis
                 renderTimerUI()
             }
             refreshAllUI()

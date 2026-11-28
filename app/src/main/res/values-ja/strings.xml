@@ -66,6 +66,8 @@
     <string name="add">追加</string>
     <string name="delete">削除</string>
     <string name="edit">編集</string>
+    <string name="undo">元に戻す</string>
+    <string name="label_max">最高</string>
     <string name="custom_exercise_hint">種目名を入力</string>
 
     <string name="analysis_title">成長分析</string>

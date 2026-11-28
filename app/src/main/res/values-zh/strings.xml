@@ -60,6 +60,8 @@
     <string name="add">添加</string>
     <string name="delete">删除</string>
     <string name="edit">编辑</string>
+    <string name="undo">撤销</string>
+    <string name="label_max">最高</string>
     <string name="custom_exercise_hint">输入动作名称</string>
     <string name="analysis_title">成长分析</string>
     <string name="period_1w">1周</string>

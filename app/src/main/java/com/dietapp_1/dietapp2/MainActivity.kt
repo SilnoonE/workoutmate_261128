@@ -1,8 +1,10 @@
 package com.dietapp_1.dietapp2
 
-import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import com.dietapp_1.dietapp2.databinding.ActivityMainBinding
 import com.dietapp_1.dietapp2.fragments.AnalysisFragment
@@ -10,34 +12,38 @@ import com.dietapp_1.dietapp2.fragments.RecordsFragment
 import com.dietapp_1.dietapp2.fragments.SettingsFragment
 import com.dietapp_1.dietapp2.fragments.TodayFragment
 import com.google.android.gms.ads.MobileAds
-import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    override fun attachBaseContext(newBase: Context) {
-        val lang = newBase.getSharedPreferences("Settings", Context.MODE_PRIVATE)
-            .getString("lang", "ko") ?: "ko"
-        val locale = Locale(lang)
-        Locale.setDefault(locale)
-        val config = newBase.resources.configuration
-        config.setLocale(locale)
-        super.attachBaseContext(newBase.createConfigurationContext(config))
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.applySavedTheme(this)
+        LanguageManager.syncSavedLocaleOnStartup(this)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        applyEdgeToEdgeInsets()
         MobileAds.initialize(this) {}
 
         setupNavigation()
 
         if (savedInstanceState == null) {
             replaceFragment(TodayFragment())
+        }
+    }
+
+    /**
+     * Prevents UI from overlapping the status bar / camera cutout or gesture bar
+     * when edge-to-edge is enforced on Android 15+ (targetSdk 36).
+     */
+    private fun applyEdgeToEdgeInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainRoot) { _, windowInsets ->
+            val bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.fragmentContainer.updatePadding(top = bars.top)
+            binding.navigation.updatePadding(bottom = bars.bottom)
+            windowInsets
         }
     }
 

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.dietapp_1.dietapp2.CalendarAdapter
 import com.dietapp_1.dietapp2.DailyBodyLog
 import com.dietapp_1.dietapp2.DailyWorkoutDetailAdapter
+import com.dietapp_1.dietapp2.LanguageManager
 import com.dietapp_1.dietapp2.MainActivity
 import com.dietapp_1.dietapp2.R
 import com.dietapp_1.dietapp2.WorkoutDataEngine
@@ -59,20 +60,31 @@ class RecordsFragment : Fragment() {
         detailAdapter = DailyWorkoutDetailAdapter(
             onEditBodyLog = { log -> showEditBodyLogDialog(log) },
             onDeleteWeight = { dateKey ->
+                val prev = viewModel.getBodyLogForDate(dateKey)
                 viewModel.deleteWeightForDate(dateKey)
-                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.undo) { prev?.let { viewModel.saveBodyLog(it) } }
+                    .show()
             },
             onDeleteInbody = { dateKey ->
+                val prev = viewModel.getBodyLogForDate(dateKey)
                 viewModel.deleteInbodyForDate(dateKey)
-                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.undo) { prev?.let { viewModel.saveBodyLog(it) } }
+                    .show()
             },
             onDeleteMemo = { dateKey ->
+                val prev = viewModel.getBodyLogForDate(dateKey)
                 viewModel.deleteMemoForDate(dateKey)
-                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.undo) { prev?.let { viewModel.saveBodyLog(it) } }
+                    .show()
             },
             onDeleteWorkout = { entry ->
                 viewModel.deleteWorkout(entry.id)
-                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.msg_deleted), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.undo) { viewModel.addWorkout(entry) }
+                    .show()
             }
         )
         binding.rvDailyRecords.layoutManager = LinearLayoutManager(requireContext())
@@ -113,7 +125,8 @@ class RecordsFragment : Fragment() {
     }
 
     private fun updateCalendarUI() {
-        val monthFmt = SimpleDateFormat("yyyy. MM", Locale.getDefault())
+        val activeLocale = LanguageManager.getActiveLocale(requireContext())
+        val monthFmt = SimpleDateFormat("yyyy. MM", activeLocale)
         binding.tvMonth.text = monthFmt.format(displayMonthCal.time)
 
         val monthPrefix = SimpleDateFormat("yyyy-MM", Locale.US).format(displayMonthCal.time)
@@ -152,7 +165,8 @@ class RecordsFragment : Fragment() {
     }
 
     private fun updateDetailView() {
-        val dateFmt = DateFormat.getDateInstance(DateFormat.FULL, Locale.getDefault())
+        val activeLocale = LanguageManager.getActiveLocale(requireContext())
+        val dateFmt = DateFormat.getDateInstance(DateFormat.FULL, activeLocale)
         binding.tvSelectedDate.text = dateFmt.format(selectedDate.time)
 
         val dateKey = WorkoutDataEngine.toDateKey(selectedDate)

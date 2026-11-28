@@ -16,7 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.dietapp_1.dietapp2.BuildConfig
-import com.dietapp_1.dietapp2.MainActivity
+import com.dietapp_1.dietapp2.LanguageManager
 import com.dietapp_1.dietapp2.R
 import com.dietapp_1.dietapp2.ThemeManager
 import com.dietapp_1.dietapp2.UserGoals
@@ -155,38 +155,26 @@ class SettingsFragment : Fragment() {
     }
 
     private fun setupLanguageSelector() {
-        val currentLang = requireContext().getSharedPreferences("Settings", Context.MODE_PRIVATE)
-            .getString("lang", "ko") ?: "ko"
+        val currentLang = LanguageManager.getCurrentLanguageCode(requireContext())
         val currentLabel = languageOptions.firstOrNull { it.first == currentLang }?.second ?: languageOptions.first().second
         binding.tvCurrentLanguage.text = currentLabel
 
         binding.cardLanguage.setOnClickListener {
+            val activeLang = LanguageManager.getCurrentLanguageCode(requireContext())
             val labels = languageOptions.map { it.second }.toTypedArray()
-            val selectedIndex = languageOptions.indexOfFirst { it.first == currentLang }.coerceAtLeast(0)
+            val selectedIndex = languageOptions.indexOfFirst { it.first == activeLang }.coerceAtLeast(0)
             AlertDialog.Builder(requireContext())
                 .setTitle(getString(R.string.language_setting))
                 .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
                     val chosenCode = languageOptions[which].first
                     dialog.dismiss()
-                    if (chosenCode != currentLang) {
-                        applyLanguage(chosenCode)
+                    if (chosenCode != activeLang) {
+                        LanguageManager.applyLanguage(requireContext(), chosenCode)
                     }
                 }
                 .setNegativeButton(getString(R.string.cancel), null)
                 .show()
         }
-    }
-
-    private fun applyLanguage(langCode: String) {
-        requireContext().getSharedPreferences("Settings", Context.MODE_PRIVATE)
-            .edit()
-            .putString("lang", langCode)
-            .apply()
-
-        val intent = Intent(requireContext(), MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        }
-        startActivity(intent)
     }
 
     private fun setupBackupSection() {

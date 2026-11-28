@@ -120,4 +120,15 @@ class WorkoutMigrationAndStatsTest {
         assertEquals(1, parsedLegacy!!.workouts.size)
         assertEquals(1, parsedLegacy.bodyLogs.size)
     }
+
+    @Test
+    fun languageManager_normalizesBcp47TagsCleanly() {
+        assertEquals("ko", LanguageManager.normalizeCode("ko-KR"))
+        assertEquals("en", LanguageManager.normalizeCode("en_US"))
+        assertEquals("ja", LanguageManager.normalizeCode("ja-JP"))
+        assertEquals("zh", LanguageManager.normalizeCode("zh-CN"))
+        assertEquals("vi", LanguageManager.normalizeCode("vi-VN"))
+        assertEquals("ko", LanguageManager.normalizeCode("fr-FR"))
+        assertEquals("ko", LanguageManager.normalizeCode(null))
+    }
 }

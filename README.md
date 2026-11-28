@@ -11,7 +11,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-2563EB?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![MinSDK](https://img.shields.io/badge/MinSDK-24-0EA5E9?style=flat-square)](#)
 [![TargetSDK](https://img.shields.io/badge/TargetSDK-36-0B1E4B?style=flat-square)](#)
-[![Version](https://img.shields.io/badge/Version-2.0.0%20(9)-38BDF8?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-2.0.1%20(10)-38BDF8?style=flat-square)](#)
 
 ---
 

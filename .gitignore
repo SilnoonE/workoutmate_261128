@@ -25,3 +25,5 @@ app/release/
 app/release_*/
 *.aab
 *.apk
+*.mp4
+store_assets/icon_candidates/

@@ -34,8 +34,16 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     private val _selectedDate = MutableLiveData(Calendar.getInstance())
     val selectedDate: LiveData<Calendar> = _selectedDate
 
+    // Rest timer state survives tab switching inside the app
+    var timerTotalSeconds: Int = 90
+    var timerEndAtElapsedMs: Long = 0L
+    var timerPausedRemainingMs: Long = 90_000L
+    var timerRunning: Boolean = false
+
     init {
         loadAllData()
+        timerTotalSeconds = _userGoals.value?.defaultRestSeconds ?: 90
+        timerPausedRemainingMs = timerTotalSeconds * 1000L
     }
 
     private fun loadAllData() {
